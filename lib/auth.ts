@@ -15,7 +15,10 @@ const readCookie = (header: string | null | undefined, name: string) =>
 export const auth = betterAuth({
   baseURL,
   secret: process.env.BETTER_AUTH_SECRET,
-  database: mongodbAdapter(db, { client: mongoClient }),
+  // transaction:false — adapter transaction sessions (startSession) are fragile
+  // across Vercel serverless freeze/thaw and caused MongoTopologyClosedError
+  // 500s on fresh instances. Auth operations still run sequentially per step.
+  database: mongodbAdapter(db, { client: mongoClient, transaction: false }),
   trustedOrigins: [baseURL],
 
   emailAndPassword: { enabled: true, minPasswordLength: 6, autoSignIn: true },
