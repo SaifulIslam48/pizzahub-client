@@ -2,10 +2,10 @@
 
 PizzaHub is a role-based pizza ordering & delivery platform. Customers discover local pizza shops, browse menus and place orders with a delivery date and address. Vendors (restaurants) publish menu items and manage orders, and can upgrade to **Premium** with Stripe. Admins moderate users, menu items and view transactions.
 
-- **Live site:** https://YOUR-CLIENT.vercel.app
+- **Live site:** https://pizzahub-client-hazel.vercel.app
 - **Client repository:** https://github.com/SaifulIslam48/pizzahub-client
 - **Server repository:** https://github.com/SaifulIslam48/pizzahub-server
-- **Server (live API):** https://YOUR-SERVER.vercel.app
+- **Server (live API):** https://pizzahub-new-server.onrender.com
 
 ## Important features
 - Better Auth (email/password + Google OAuth), role chosen at sign-up (Vendor / Customer). **Admins can never register publicly** — the admin is seeded with a script.
