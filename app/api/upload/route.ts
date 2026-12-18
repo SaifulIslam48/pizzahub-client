@@ -25,7 +25,7 @@ export async function POST(req: Request) {
       const json = await res.json().catch(() => null);
       if (res.ok && json?.success) return NextResponse.json({ url: json.data.url as string });
       const msg = String(json?.error?.message || "");
-      const maintenance = json?.error?.code === 100 || /maintenance/i.test(msg);
+      const maintenance = [100, 111].includes(json?.error?.code) || /maintenance|internal upload error/i.test(msg);
       if (attempt === 3) {
         return NextResponse.json(
           { message: maintenance ? "ImgBB is temporarily down for maintenance. Please wait a few minutes and try again." : msg || "ImgBB upload failed. Please try again." },
